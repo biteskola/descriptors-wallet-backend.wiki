@@ -17,4 +17,4 @@
 ## Frontend
 
 - De momento vuejs.
-- Idea vieja para la maqueta: https://github.com/biteskola/btc-explorer/issues/8. Mixear esa idea con el dibujo realizado
+- Idea vieja para la maqueta: https://github.com/biteskola/btc-explorer/issues/8 https://github.com/biteskola/btc-explorer-html-layout. Mixear esa idea con el dibujo realizado
