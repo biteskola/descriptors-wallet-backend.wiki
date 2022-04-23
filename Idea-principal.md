@@ -5,13 +5,31 @@
 - Realizado hasta ahora: https://github.com/biteskola/descriptors-wallet-backend que es lb-bas@0.0.4 + bitcoin component
 - Idea general para el backend:
   - Tres endpoints:
-    * Uno
-    * Dos
+    * POST addresses/{descriptor}:
+      - deriveaddress => bitcoin-cli
+      - RESPONSE: [ { pubkey: '', address: '' }, { pubkey: '', address: '' } ... }
+    * POST addressInfo/{address}:
+      - ElectrumClient.blockchainScripthash_getbalance(address)
+      - ElectrumClient.blockchainScripthash_gethistory(address)
+      - ElectrumClient.blockchainScripthash_listunspent(address)
+      - RESPONSE: [ { type: 'receive'/'change', pubkey: '', address: '', balance: { confirmed: '', unconfirmed: '' }, transactions: [{ pubkey: '', address: '' } ... ], utxos: {...}}
+     * POST walletInfo/{descriptor}:
+       - let allAdresses = { pubkey: {}}
+       - const addreses = POST addresses/{descriptor}
+       - addreses.map( address => {
+         - let _addresses = []
+         - const addressData = POST addressInfo/{address}
+         - allAdresses['pubkey'].push(address.pubkey)
+         - allAdresses['pubkey'].push(address.pubkey)
+         - allAdresses['pubkey'].push(address.pubkey)
+         - allAdresses['pubkey'].push(address.pubkey)
+       })
+           - 
     * Tres
 
 - Siguientes pasos:
   - [ ] Crear la estructura de los 3 endpoints definidos necesarios.
-  - [ ] Crear primer endpoint con sus tests.
+  - [ ] Crear primer endpoint (POST addresses/{address}) con sus tests.
   - [ ] Meter electrs container, que nodejs que comunique con el haciendo un endpoint generico con el de el componente bitcoin y testearlo.
 
 ## Frontend
