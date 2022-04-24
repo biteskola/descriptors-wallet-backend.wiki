@@ -39,4 +39,7 @@
 ## Frontend
 
 - De momento vuejs.
-- Idea vieja para la maqueta: https://github.com/biteskola/btc-explorer/issues/8 https://github.com/biteskola/btc-explorer-html-layout. Mixear esa idea con el dibujo realizado
+- Idea vieja para la maqueta: https://github.com/biteskola/btc-explorer/issues/8 https://github.com/biteskola/btc-explorer-html-layout. Mixear esa idea con el dibujo realizado.
+- Hacerlo simple. Dos pantallas:
+  - Inicial: Pide el descriptor en texto o leyendo QR. (gap = 20)
+  - Principal: Menu a la izquierda contraible con opcion: general, transacciones, direcciones, PSBT sin firmar, utxos, configuracion. Abajo a la derecha bloque en el que esta y tipo de network.
