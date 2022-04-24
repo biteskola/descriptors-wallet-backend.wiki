@@ -14,18 +14,22 @@
       - ElectrumClient.blockchainScripthash_listunspent(address)
       - RESPONSE: [ { type: 'receive'/'change', pubkey: '', address: '', balance: { confirmed: '', unconfirmed: '' }, transactions: [{ pubkey: '', address: '' } ... ], utxos: {...}}
      * POST walletInfo/{descriptor}:
-       - let allAdresses = { pubkey: {}}
+       - let allAdresses = { pubkey: {}, address: {receive: [], change: []}, balance: { confirmed: 0, unconfirmed: 0 }, transactions: [{}], utxos: [{}]}
        - const addreses = POST addresses/{descriptor}
        - addreses.map( address => {
-         - let _addresses = []
          - const addressData = POST addressInfo/{address}
          - allAdresses['pubkey'].push(address.pubkey)
-         - allAdresses['pubkey'].push(address.pubkey)
-         - allAdresses['pubkey'].push(address.pubkey)
-         - allAdresses['pubkey'].push(address.pubkey)
+         - allAdresses['address'][address.type].push(address.address)
+         - allAdresses['balance']['confirmed'] += address.balance.confirmed
+         - allAdresses['balance']['unconfirmed'] += address.balance.unconfirmed
+         - address.transactions.map(tx => {
+            - allAdresses['transactions'].push(tx)
+         - })
+         - address.utxos.map(utxo => {
+            - allAdresses['utxos'].push(utxos)
+         - })
        })
-           - 
-    * Tres
+       - return allAdresses
 
 - Siguientes pasos:
   - [ ] Crear la estructura de los 3 endpoints definidos necesarios.
