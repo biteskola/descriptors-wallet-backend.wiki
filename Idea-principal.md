@@ -32,7 +32,7 @@
        - return allAdresses
 
 - Siguientes pasos:
-  - [ ] Crear la estructura de los 3 endpoints definidos necesarios. Mainly all structure for 3 endpoints created. Metadata for swagger and ts done on POST addresses/{descriptor} and POST addressInfo/{address}and POST. walletInfo/{descriptor} needs improvements on swagger configurations. POST addresses/{descriptor} is ok. [here](https://github.com/biteskola/descriptors-wallet-backend/tree/add-bitcoin-component)
+  - [x] Crear la estructura de los 3 endpoints definidos necesarios. Mainly all structure for 3 endpoints created. Metadata for swagger and ts done on POST addresses/{descriptor} and POST addressInfo/{address}and POST. walletInfo/{descriptor} needs improvements on swagger configurations. POST addresses/{descriptor} is ok. [here](https://github.com/biteskola/descriptors-wallet-backend/tree/add-bitcoin-component)
   - [ ] Crear primer endpoint (POST addresses/{address}) con sus tests.
   - [ ] Meter electrs container, que nodejs que comunique como el haciendo un endpoint generico con el de el componente bitcoin y testearlo.
   - [ ] walletInfo/{descriptor} needs improvements on swagger.
